@@ -10,12 +10,6 @@ RUN apt update && apt upgrade -y
 # Install required packages
 RUN apt install -y pipx lsb-release
 
-# Install Ansible via pipx
-RUN pipx install --include-deps ansible
-
-# Add pipx binaries to PATH
-ENV PATH="$PATH:/var/jenkins_home/.local/bin"
-
 # Add Docker official GPG key
 RUN curl -fsSLo /usr/share/keyrings/docker-archive-keyring.asc \
   https://download.docker.com/linux/debian/gpg
@@ -31,3 +25,9 @@ RUN apt update && apt install -y docker-ce-cli
 
 # Switch back to the default Jenkins user for security
 USER jenkins
+
+# Install Ansible via pipx
+RUN pipx install --include-deps ansible
+
+# Add pipx binaries to PATH
+ENV PATH="$PATH:/var/jenkins_home/.local/bin"
